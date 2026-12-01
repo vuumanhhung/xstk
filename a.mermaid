@@ -1,0 +1,32 @@
+flowchart LR
+    A((Bắt đầu)) --> B[Tiếp nhận đơn xin vay]
+    B --> C[Kiểm tra tính đầy đủ hồ sơ]
+    C --> D{Hồ sơ đầy đủ?}
+ 
+    D -- Chưa đủ --> E[Gửi lại cho người đăng ký bổ sung]
+    E --> C
+ 
+    D -- Đủ --> F[Đánh giá rủi ro cho vay]
+    D -- Đủ --> G[Kiểm tra lịch sử tín dụng]
+    F --> H[Nhận kết quả thẩm định]
+    G --> H
+    H --> I[Nhận đánh giá điều kiện của nhân viên]
+    I --> J{Đủ điều kiện vay?}
+ 
+    J -- Không --> K[Thông báo hồ sơ bị từ chối]
+    K --> L((Kết thúc))
+ 
+    J -- Đủ --> M[Chuẩn bị bộ hồ sơ chấp thuận]
+    M --> N{Gửi kèm báo giá bảo hiểm nhà?}
+    N -- Có --> O[Gửi hồ sơ thế chấp kèm báo giá bảo hiểm nhà]
+    N -- Không --> P[Gửi hồ sơ thế chấp]
+    O --> Q[Người vay xem xét và ký hồ sơ]
+    P --> Q
+ 
+    Q --> R[Nhận hồ sơ đã ký và xác minh thỏa thuận trả nợ]
+    R --> S{Người vay đồng ý?}
+    S -- Có --> T[Phê duyệt khoản vay]
+    S -- Không --> U[Hủy hồ sơ]
+    T --> V[Thông báo trạng thái hồ sơ]
+    U --> V
+    V --> W((Kết thúc))
